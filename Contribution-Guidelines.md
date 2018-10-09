@@ -1,6 +1,4 @@
-# Commits
-
-## Messages
+# Commit Messages
 
 Good commit messages serve at least three important purposes:
 
@@ -35,7 +33,7 @@ Based on: [[https://git-scm.com/book/ch5-2.html]]
 > Fixes: #45
 > ```
 
-### DO
+## DO
 
 * Write the summary line and description of what you have done in the imperative mode, that is as if you were commanding someone.
 * Start the line with "Fix", "Add", "Change" instead of "Fixed", "Added", "Changed".
@@ -44,15 +42,15 @@ Based on: [[https://git-scm.com/book/ch5-2.html]]
 * Line break the commit message (to make the commit message readable without having to scroll horizontally in `gitk`).
 * Use the body to explain what and why vs. how
 
-### DON'T
+## DON'T
 
 * Don't end the summary line with a period - it's a title and titles don't end with a period.
 
-### Tips
+## Tips
 
 * If it seems difficult to summarize what your commit does, it may be because it includes several logical changes or bug fixes, and are better split up into several commits using `git add -p` or `git add -i`.
 
-### References
+## References
 
 * [How to write a commit message](https://chris.beams.io/posts/git-commit/)
 * [On commit messages](https://who-t.blogspot.com/2009/12/on-commit-messages.html)
