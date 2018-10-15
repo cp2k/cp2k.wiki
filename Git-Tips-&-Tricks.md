@@ -1,6 +1,6 @@
-== Git Rebase ==
+# Git Rebase
 
-=== Basics ===
+## Basics
 
 We want a linear Git history, which is why you can't have any merge commits in Pull Request.
 To keep you branch up-to-date (or get rid of the merge commit), use Git rebase instead of merge.
