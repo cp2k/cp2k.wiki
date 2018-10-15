@@ -17,7 +17,7 @@ If you have pushed this branch already to your fork on a remote side (GitHub mos
 $ git push --force
 ```
 
-=== Resolving conflicts ===
+## Resolving conflicts
 
 When resolving conflicts during a `Git Rebase` you have to keep in mind that when Git refers to changes as `theirs` or `remote`, this is actually what you have in the branch you are rebasing.
 
