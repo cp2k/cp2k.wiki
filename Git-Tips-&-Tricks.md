@@ -8,7 +8,7 @@ To keep you branch up-to-date (or get rid of the merge commit), use Git rebase i
 To update your branch or your master - assuming `origin` points to your fork and `upstream` to the offical CP2K repository, add the `--rebase` parameter to the `git pull` call:
 
 ```console
-$ git pull --rebase upstream/master
+$ git pull --rebase upstream master
 ```
 
 If you have pushed this branch already to your fork on a remote side (GitHub most likely), you then have to use force-push since the commits changed:
@@ -36,3 +36,32 @@ $ git checkout --theirs -- path/to/your/file
 ```
 
 Likewise: if you know you want to discard your changes to a specific file  in this commit, use `--ours` instead.
+
+## Updating after introduction of Git Submodules
+
+With [commit ...](...) we are using Git Submodules to track the [separately developed DBCSR](https://github.com/cp2k/dbcsr). This requires a one-time upgrade of your current clones and forks:
+
+```console
+$ cd cp2k  # change to your CP2K clone
+```
+
+Update each of your branches using the following:
+
+```console
+$ git pull --rebase upstream master  # update the currently checked out branch to the current CP2K/master
+$ git submodule update --init  # update and initialize the submodule support. After this, the folder `exts/dbcsr` should be populated
+```
+
+If you have Git >= 2.14, run the following **after** upgrading your branches in each of your clones to make sure that Git updates the `dbcsr` submodule automatically when switching branches or pulling updates.
+
+```console
+$ git config submodule.recurse true
+```
+
+This is a local setting and will not be reflected on your GitHub fork. You can make it global for your local machine (and therefore have to run it only once) by adding the `--global` flag.
+
+If you have Git < 2.14, you will have to run the following from now on after switching branches or pulling updates to ensure that the DBCSR submodule points to the correct version:
+
+```console
+$ git submodule update
+```
