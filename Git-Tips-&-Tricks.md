@@ -58,9 +58,13 @@ If you have Git >= 2.14, run the following **after** upgrading your branches in 
 $ git config submodule.recurse true
 ```
 
-This is a local setting and will not be reflected on your GitHub fork. You can make it global for your local machine (and therefore have to run it only once) by adding the `--global` flag.
+This is a local (per local clone) setting and will never be reflected on your GitHub fork. You can make it global on your local machine (and therefore have to run it only once) by adding the `--global` flag:
 
-If you have Git < 2.14, you will have to run the following from now on after switching branches or pulling updates to ensure that the DBCSR submodule points to the correct version:
+```console
+$ git config --global submodule.recurse true
+```
+
+If you have Git < 2.14, you will have to run the following from now on **everytime** after switching branches or pulling updates to ensure that the DBCSR submodule points to the correct version:
 
 ```console
 $ git submodule update
