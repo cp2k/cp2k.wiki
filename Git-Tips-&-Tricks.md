@@ -39,7 +39,7 @@ Likewise: if you know you want to discard your changes to a specific file  in th
 
 ## Updating after introduction of Git Submodules
 
-With [commit ...](...) we are using Git Submodules to track the [separately developed DBCSR](https://github.com/cp2k/dbcsr). This requires a one-time upgrade of your current clones and forks:
+With commit [aacf780](https://github.com/cp2k/cp2k/commit/aacf780) we are using Git Submodules to track the [separately developed DBCSR](https://github.com/cp2k/dbcsr). This requires a one-time upgrade of your current clones and forks:
 
 ```console
 $ cd cp2k  # change to your CP2K clone
