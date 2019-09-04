@@ -82,8 +82,6 @@ To install this project you need Python and the `pip` command (usually already i
 $ pip install pre-commit
 ```
 
-you may have to specify the `--user` option if you get an error message for not having sufficient permissions.
-
 Afterwards run the following **once** in your clone of CP2K (if you `clone` again you have to run this command again, but not when switching or creating branches):
 
 ```console
@@ -94,10 +92,34 @@ Starting from this moment, `git` will automatically run all our required hooks o
 
 *Note*: Some of the checks may also modify the files. If that happens you should check the changes using `git diff` and then use `git add` to incorporate them into your commit before trying `git commit` again.
 
-Should you already have committed without the hooks and the CI complains about your commits, then run the following to check all files (usually `pre-commit` runs only on the files being committed):
+### Troubleshooting
+
+#### *Access Denied* or *Insufficient Permission* error when running `pip install pre-commit`
+
+Use the `--user` option if you get an error message for not having sufficient permissions:
 
 ```console
-$ pre-commit run --all-files
+$ pip install --user pre-commit
 ```
+
+#### *Command not found* when running `pre-commit install`
+
+You successfully installed the `pre-commit` package via `pip`, but when trying to run `pre-commit install` you get an error telling you that the command `pre-commit` could not be found.
+
+Make sure that `$HOME/.local/bin` is in your `$PATH`:
+
+```console
+$ echo $PATH | grep '\.local'
+```
+
+If that is not the case, add it:
+
+```console
+echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.profile
+```
+
+and logout and back in again.
+
+#### I need to commit something ignoring the pre-commit hooks
 
 Should you ever have to commit something bypassing the pre-commit hooks, add the `-n` option to `git commit`.
