@@ -69,3 +69,35 @@ If you have Git < 2.14, you will have to run the following from now on **everyti
 ```console
 $ git submodule update
 ```
+
+## Git pre-commit hooks
+
+Git pre-commit hooks are scripts which are automatically run between `git commit` and the commit actually being registered. In case of failure (like the prettify script changing output or the conventions script finding a violation) the commit will be interrupted and you have to fix it.
+
+The CP2K repository contains a configuration for the https://pre-commit.com/ project to manage its pre-commit hooks.
+
+To install this project you need Python and the `pip` command (usually already installed). To install the `pre-commit` command itself, use `pip`:
+
+```console
+$ pip install pre-commit
+```
+
+you may have to specify the `--user` option if you get an error message for not having sufficient permissions.
+
+Afterwards run the following **once** in your clone of CP2K (if you `clone` again you have to run this command again, but not when switching or creating branches):
+
+```console
+$ pre-commit install
+```
+
+Starting from this moment, `git` will automatically run all our required hooks on each commit on the files to be committed and refuse the commit if one or more of the checks failed.
+
+*Note*: Some of the checks may also modify the files. If that happens you should check the changes using `git diff` and then use `git add` to incorporate them into your commit before trying `git commit` again.
+
+Should you already have committed without the hooks and the CI complains about your commits, then run the following to check all files:
+
+```console
+$ pre-commit run --all-files
+```
+
+Should you ever have to commit something bypassing the pre-commit hooks, add the `-n` option to `git commit`.
