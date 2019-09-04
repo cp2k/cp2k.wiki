@@ -72,7 +72,7 @@ $ git submodule update
 
 ## Git pre-commit hooks
 
-Git pre-commit hooks are scripts which are automatically run between `git commit` and the commit actually being registered. In case of failure (like the prettify script changing output or the conventions script finding a violation) the commit will be interrupted and you have to fix it.
+Git pre-commit hooks are scripts which are automatically run between `git commit` and the commit actually being registered. In case of failure (like the prettify script changing a file to be committed or the conventions script finding a violation) the commit will be interrupted and you have to fix it.
 
 The CP2K repository contains a configuration for the https://pre-commit.com/ project to manage its pre-commit hooks.
 
@@ -94,7 +94,7 @@ Starting from this moment, `git` will automatically run all our required hooks o
 
 *Note*: Some of the checks may also modify the files. If that happens you should check the changes using `git diff` and then use `git add` to incorporate them into your commit before trying `git commit` again.
 
-Should you already have committed without the hooks and the CI complains about your commits, then run the following to check all files:
+Should you already have committed without the hooks and the CI complains about your commits, then run the following to check all files (usually `pre-commit` runs only on the files being committed):
 
 ```console
 $ pre-commit run --all-files
