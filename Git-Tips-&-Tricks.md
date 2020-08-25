@@ -90,7 +90,13 @@ $ pre-commit install
 
 Starting from this moment, `git` will automatically run all our required hooks on each commit on the files to be committed and refuse the commit if one or more of the checks failed.
 
-*Note*: Some of the checks may also modify the files. If that happens you should check the changes using `git diff` and then use `git add` to incorporate them into your commit before trying `git commit` again.
+*Notes*:
+
+* Some of the checks may also modify the files. If that happens you should check the changes using `git diff` and then use `git add` to incorporate them into your commit before trying `git commit` again.
+* The basic checks for Fortran- and Python-files do not require additional tools other than the `pre-commit` executable to be installed. For other filetypes like Markdown, C/C++ and Shell-scripts, the following are required:
+** for linting Markdown (`.md`): `node`, on Linux available via the package manager or installers on other platforms
+** for linting/reformatting C/C++: `clang-format`, on Linux available via the package manager or installers on other platforms
+** for checking Shell scripts: `shellcheck`, when running via `pre-commit` it can simply be installed via `pip install shellcheck-py`
 
 ### Troubleshooting
 
