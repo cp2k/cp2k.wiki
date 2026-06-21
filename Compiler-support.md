@@ -2,8 +2,8 @@ CP2K follows the Fortran 2008 standard. Compiler support depends on the compiler
 MPI implementation, build mode, enabled optional libraries, and accelerator backend.
 
 The [CP2K Dashboard](https://dashboard.cp2k.org/) provides the current status of individual test
-configurations. This page summarizes project-level support status and known compiler-specific
-limitations.
+configurations, along with regarding commits. This page summarizes project-level support status and
+known compiler-specific limitations.
 
 ## Status legend
 
@@ -25,16 +25,3 @@ limitations.
 | LLVM Flang               | Current releases                   | 🔴 **Unsupported**                     | Do not use.                                                        | Current LLVM Flang rejects source constructs used by CP2K under its standard-conformance checks, so CP2K does not currently build successfully. Older Flang variants had additional compiler and language-support issues.                                                            |
 
 Regarding older information, see https://www.cp2k.org/dev:compiler_support.
-
-## How to interpret this table
-
-A green status means that CP2K has representative continuous test coverage for that compiler family
-and platform. It does not imply that every possible MPI implementation, external package, GPU
-backend, build mode, or compiler minor release is covered.
-
-A yellow status means that normal CP2K use is supported, but a known limitation affects a narrower
-configuration. For example, a warning promoted to an error only in a `-Werror` debug build should
-not be interpreted as a general compiler or runtime incompatibility.
-
-For the exact status of a specific CP2K commit and build configuration, consult the
-[CP2K Dashboard](https://dashboard.cp2k.org/).
