@@ -25,4 +25,4 @@ known compiler-specific limitations.
 | Intel oneAPI             | Current releases                   | 🔴 **Unsupported**                     | Do not use.                                                        | Incomplete Fortran standards support; newer `ifx` releases also have unresolved compiler and regression issues.                                                                                                                                                                      |
 | LLVM Flang               | Current releases                   | 🔴 **Unsupported**                     | Do not use.                                                        | Current LLVM Flang rejects source constructs used by CP2K under its standard-conformance checks, so CP2K does not currently build successfully. Older Flang variants had additional compiler and language-support issues.                                                            |
 
-Regarding older information, see https://www.cp2k.org/dev:compiler_support.
+Regarding older information, see the [legacy compiler support page](https://www.cp2k.org/dev:compiler_support).
