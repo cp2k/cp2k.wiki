@@ -1,15 +1,25 @@
-## Checks
+The CP2K Continuous Integration (CI) system performs tests on every Pull Requests to the main cp2k repository, so as to verify that the revisions to code do not break important functionalities and workflows. The machinery is maintained at the separate repository [cp2k/cp2k-ci](https://github.com/cp2k/cp2k-ci), while the definitions and procedures are under the `./tools/docker` directory in the main cp2k repository.
 
-The CI run the following checks:
+## Mandatory checks
 
-### Git history contains merge commits
+The CI always run the following four checks:
 
-We want to keep the git history linear. So, please always use `git rebase` instead of `git pull`.
+### Git history
 
-For some background info see:
+We want to keep the git history linear. If the git history of the PR contains one or more merge commits, this check will fail.
+
+So, please always use `git rebase` instead of `git pull` when updating the branches of the local repository. For some background info see:
 - https://www.endoflineblog.com/gitflow-considered-harmful
 - https://www.endoflineblog.com/oneflow-a-git-branching-model-and-workflow
 
-### Precommit failed
+### Precommit
 
-Some files do not follow the project's formatting or style conventions, such as code formatting, whitespace, or other pre-commit checks. You can run `./make_pretty.sh` to fix most of these issues automatically.
+Some files do not follow the project's formatting or style conventions, such as code formatting, whitespace, or other pre-commit checks. You can run `./make_pretty.sh` to fix most of these issues automatically and locally prior to making the PR. This is a wrapper script for `./tools/precommit/precommit.py` which connects to the online precommit server to inspect the files. It runs through the entire repository by default; to save time and touch only the files that have been revised, say `./src/particle_methods.F`, append the filenames as arguments like `./make_pretty.sh ./src/particle_methods.F`.
+
+### Misc
+
+A few peripheral tests.
+
+### Regtest pdbg
+
+Compile the CP2K program on the cloud and run through the regression test suite under the `./tests` directory, which are elaborated on [the manual](https://manual.cp2k.org/trunk/development/regtesting.html). This is the most time-consuming and resource-extensive check of the four; therefore, when adding new input file(s) for testing new features, it is recommended to use lightweight ones that completes within seconds and requires little disk space.
