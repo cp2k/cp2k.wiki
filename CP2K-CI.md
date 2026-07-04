@@ -1,4 +1,4 @@
-The CP2K Continuous Integration (CI) system performs tests on every Pull Requests to the main cp2k repository, so as to verify that the revisions to code do not break important functionalities and workflows. The machinery is maintained at the separate repository [cp2k/cp2k-ci](https://github.com/cp2k/cp2k-ci), while the definitions and procedures are under the `./tools/docker` directory in the main cp2k repository.
+The CP2K Continuous Integration (CI) system performs tests on every Pull Requests to the main cp2k repository, so as to verify that the revisions to code do not break important functionalities and workflows. The machinery is maintained at the separate repository [cp2k/cp2k-ci](https://github.com/cp2k/cp2k-ci), while the definitions and procedures are under the [`tools/docker`](https://github.com/cp2k/cp2k/tree/master/tools/docker) directory in the main cp2k repository.
 
 ## Mandatory checks
 
@@ -22,4 +22,8 @@ A few peripheral tests.
 
 ### Regtest pdbg
 
-Compile the CP2K program on the cloud and run through the regression test suite under the `./tests` directory, which are elaborated on [the manual](https://manual.cp2k.org/trunk/development/regtesting.html). This is the most time-consuming and resource-extensive check of the four; therefore, when adding new input file(s) for testing new features, it is recommended to use lightweight ones that completes within seconds and requires little disk space.
+Compile the CP2K program on the cloud and run through the regression test suite under the `./tests` directory, which are elaborated on [the manual](https://manual.cp2k.org/trunk/development/regtesting.html). This is the most time-consuming and resource-extensive check of the four; therefore, when adding new input file(s) for testing new features, it is recommended to use lightweight ones that complete within seconds and require little disk space.
+
+## Optional checks
+
+When appropriate, these checks are triggered manually on demand by any member of the [cp2k-developers](https://github.com/orgs/cp2k/teams/cp2k-developers) with a comment to the PR. For instance, saying `/cp2kci gcc16 intel-ifx-psmp` in the comments triggers the `gcc16` and `intel-ifx-psmp` tests as defined in [`tools/docker/cp2k-ci.conf`](https://github.com/cp2k/cp2k/blob/master/tools/docker/cp2k-ci.conf).
