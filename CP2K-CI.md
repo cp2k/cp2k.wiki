@@ -8,7 +8,7 @@ The CI always run the following four checks:
 
 We want to keep the git history linear. If the git history of the PR contains one or more merge commits, this check will fail.
 
-So, please always use `git rebase` instead of `git pull` when updating the branches of the local repository. For some background info see:
+So, as instructed on [Git Tips & Tricks](https://github.com/cp2k/cp2k/wiki/Git-Tips-&-Tricks), please always use `git rebase` instead of `git pull` when updating the branches of the local repository. For some background info see:
 - https://www.endoflineblog.com/gitflow-considered-harmful
 - https://www.endoflineblog.com/oneflow-a-git-branching-model-and-workflow
 
@@ -32,4 +32,8 @@ When appropriate, they are triggered manually on demand by any member of the [cp
 
 ### Conventions
 
-Analyze the [abstract syntax tree](https://en.wikipedia.org/wiki/Abstract_syntax_tree) for violations to the [coding conventions](https://www.cp2k.org/conv).
+Analyzes the [abstract syntax tree](https://en.wikipedia.org/wiki/Abstract_syntax_tree) for violations to the [coding conventions](https://www.cp2k.org/conv) such as hardcoded write unit in `WRITE (*, *)` statements. The procedure is defined in [`./tools/conventions`](https://github.com/cp2k/cp2k/tree/master/tools/conventions).
+
+### Manual generation
+
+Generates a set of the manual as html pages, including the documentation pages and the whole input reference.
