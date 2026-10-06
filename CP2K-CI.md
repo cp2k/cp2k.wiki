@@ -1,24 +1,32 @@
-The CP2K Continuous Integration (CI) system performs tests on every Pull Requests to the main cp2k repository, so as to verify that the revisions to code do not break important functionalities and workflows. The machinery is maintained at the separate repository [cp2k/cp2k-ci](https://github.com/cp2k/cp2k-ci), while the definitions and procedures are under the [`tools/docker`](https://github.com/cp2k/cp2k/tree/master/tools/docker) directory in the main cp2k repository.
+The **CP2K Continuous Integration** (CI) system performs tests on every Pull Requests to the main cp2k repository, so as to verify that the revisions to code do not break important functionalities and workflows. The machinery is maintained at the separate repository [cp2k/cp2k-ci](https://github.com/cp2k/cp2k-ci), while the definitions and procedures are under the [`tools/docker`](https://github.com/cp2k/cp2k/tree/master/tools/docker) directory in the main cp2k repository.
 
 ## Mandatory checks
 
-The CI always run the following four checks:
+The CI always run the following five checks:
 
 ### Git history
 
 We want to keep the git history linear. If the git history of the PR contains one or more merge commits, this check will fail.
 
 So, as instructed on [Git Tips & Tricks](https://github.com/cp2k/cp2k/wiki/Git-Tips-&-Tricks), please always use `git rebase` instead of `git pull` when updating the branches of the local repository. For some background info see:
-- https://www.endoflineblog.com/gitflow-considered-harmful
-- https://www.endoflineblog.com/oneflow-a-git-branching-model-and-workflow
+- <https://www.endoflineblog.com/gitflow-considered-harmful>
+- <https://www.endoflineblog.com/oneflow-a-git-branching-model-and-workflow>
 
 ### Precommit
 
-Some files do not follow the project's formatting or style conventions, such as code formatting, whitespace, or other pre-commit checks. You can run `./make_pretty.sh` to fix most of these issues automatically and locally prior to making the PR. This is a wrapper script for [`./tools/precommit/precommit.py`](https://github.com/cp2k/cp2k/blob/master/tools/precommit/precommit.py) which connects to the online precommit server to inspect the files. It runs through the entire repository by default; to save time and touch only the files that have been revised, say `./src/particle_methods.F`, append the filenames as arguments like `./make_pretty.sh ./src/particle_methods.F`.
+Some of the formatting and style conventions of the project are analyzed and implemented during the precommit check. Fortran codes, C codes, Python scripts, Shell scripts, CMake scripts, MarkDown documents, etc are handled by various tools; refer to [`./tools/precommit/README.md`](https://github.com/cp2k/cp2k/blob/master/tools/precommit/README.md) for details.
+
+**Always run `./make_pretty.sh`** to fix the potential issues automatically and locally prior to making the PR. This is a wrapper script for [`./tools/precommit/precommit.py`](https://github.com/cp2k/cp2k/blob/master/tools/precommit/precommit.py) which connects to the online precommit server to inspect the files. It runs through the entire repository by default; to save time and touch only the files that have been revised, say `./src/particle_methods.F`, append the filenames as arguments like `./make_pretty.sh ./src/particle_methods.F`.
+
+### Conventions
+
+To ensure that all Fortran codes adhere to the [coding conventions](https://www.cp2k.org/conv), this check builds CP2K with a CMake preset of special compiler flags and analyzes the resulting [abstract syntax tree](https://en.wikipedia.org/wiki/Abstract_syntax_tree). The procedure is defined in the directory [`./tools/conventions`](https://github.com/cp2k/cp2k/tree/master/tools/conventions), and the `--check_conventions` flag of [`make_cp2k.sh`](https://github.com/cp2k/cp2k/blob/master/make_cp2k.sh) performs a convention check after a local build with Spack.
+
+Ideally new violations should not be introduced in a PR, including but not limited to hardcoded write unit in `WRITE (*, *)` statements, module USEd without ONLY clause or not PRIVATE, type without initializer, etc.
 
 ### Misc
 
-A few peripheral tests.
+A few peripheral tests of Python scripts.
 
 ### Regtest pdbg
 
@@ -26,14 +34,8 @@ Compile the CP2K program on the cloud and run through the regression test suite 
 
 ## Optional checks
 
-Apart from the four above, many other checks have been designed to cover a variety of compiler flavors and versions, hardware specs, environment configurations and workflows. Compiling the program and performing these checks for every PR would impose significant server load, so they are made optional before a PR is eligible for merging, but still tracked regularly in the [CP2K Dashboard](https://dashboard.cp2k.org/index.html) on a daily or weekly basis.
+Apart from the five above, many other checks have been designed to cover a variety of compiler flavors and versions, hardware specs, environment configurations and interfaced workflows. Compiling the program and performing these checks for every PR would impose significant server load, so they are made optional before a PR is eligible for merging, but still tracked regularly in the [CP2K Dashboard](https://dashboard.cp2k.org/index.html) on a daily or weekly basis.
 
 When appropriate, they are triggered manually on demand by any member of the [cp2k-developers](https://github.com/orgs/cp2k/teams/cp2k-developers) with a comment to the PR. For instance, saying `/cp2kci gcc16 intel-ifx-psmp` in the comments triggers the `gcc16` and `intel-ifx-psmp` tests as defined in [`tools/docker/cp2k-ci.conf`](https://github.com/cp2k/cp2k/blob/master/tools/docker/cp2k-ci.conf), as signalled by `cp2k-ci[bot]` reacting with eyes emoji.
 
-### Conventions
-
-Analyzes the [abstract syntax tree](https://en.wikipedia.org/wiki/Abstract_syntax_tree) for violations to the [coding conventions](https://www.cp2k.org/conv) such as hardcoded write unit in `WRITE (*, *)` statements. The procedure is defined in [`./tools/conventions`](https://github.com/cp2k/cp2k/tree/master/tools/conventions).
-
-### Manual generation
-
-Generates a set of the manual as html pages, including the documentation pages and the whole input reference.
+Some checks monitors every revision to files in a particular `trigger_path`. For instance, the "Manual generation" check that generates a set of the manual as html pages, including the documentation pages and the whole input reference, will be triggered by a PR touching the `docs/` directory.
