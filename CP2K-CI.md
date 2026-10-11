@@ -18,6 +18,17 @@ Some of the formatting and style conventions of the project are analyzed and imp
 
 **Always run `./make_pretty.sh`** to fix the potential issues automatically and locally prior to making the PR. This is a wrapper script for [`./tools/precommit/precommit.py`](https://github.com/cp2k/cp2k/blob/master/tools/precommit/precommit.py) which connects to the online precommit server to inspect the files. It runs through the entire repository by default; to save time and touch only the files that have been revised, say `./src/particle_methods.F`, append the filenames as arguments like `./make_pretty.sh ./src/particle_methods.F`.
 
+> [!TIP]
+>
+> The list of filenames can be generated from `git diff` (for changed but not yet staged files) or `git show` (for committed files) commands.
+> This allows for convenient one-liners like:
+> ```
+> ./make_pretty.sh $(git diff --name-only --diff-filter=d | tr "\n" " ")
+> ```
+> ```
+> ./make_pretty.sh $(git show --pretty=format: --name-only --diff-filter=d | tr "\n" " ")
+> ```
+
 ### Conventions
 
 To ensure that all Fortran codes adhere to the [coding conventions](https://www.cp2k.org/conv), this check builds CP2K with a CMake preset of special compiler flags and analyzes the resulting [abstract syntax tree](https://en.wikipedia.org/wiki/Abstract_syntax_tree). The procedure is defined in the directory [`./tools/conventions`](https://github.com/cp2k/cp2k/tree/master/tools/conventions), and the `--check_conventions` flag of [`make_cp2k.sh`](https://github.com/cp2k/cp2k/blob/master/make_cp2k.sh) performs a convention check after a local build with Spack.
