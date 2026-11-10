@@ -36,36 +36,3 @@ $ git checkout --theirs -- path/to/your/file
 ```
 
 Likewise: if you know you want to discard your changes to a specific file  in this commit, use `--ours` instead.
-
-## Updating after introduction of Git Submodules
-
-With commit [aacf780](https://github.com/cp2k/cp2k/commit/aacf780) we are using Git Submodules to track the [separately developed DBCSR](https://github.com/cp2k/dbcsr). This requires a one-time upgrade of your current clones and forks:
-
-```console
-$ cd cp2k  # change to your CP2K clone
-```
-
-Update each of your branches using the following:
-
-```console
-$ git pull --rebase upstream master  # update the currently checked out branch to the current CP2K/master
-$ git submodule update --init  # update and initialize the submodule support. After this, the folder `exts/dbcsr` should be populated
-```
-
-If you have Git >= 2.14, run the following **after** upgrading your branches in each of your clones to make sure that Git updates the `dbcsr` submodule automatically when switching branches or pulling updates.
-
-```console
-$ git config submodule.recurse true
-```
-
-This is a local (per local clone) setting and will never be reflected on your GitHub fork. You can make it global on your local machine (and therefore have to run it only once) by adding the `--global` flag:
-
-```console
-$ git config --global submodule.recurse true
-```
-
-If you have Git < 2.14, you will have to run the following from now on **everytime** after switching branches or pulling updates to ensure that the DBCSR submodule points to the correct version:
-
-```console
-$ git submodule update
-```
