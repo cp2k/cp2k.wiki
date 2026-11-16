@@ -16,16 +16,18 @@ So, as instructed on [Git Tips & Tricks](https://github.com/cp2k/cp2k/wiki/Git-T
 
 Some of the formatting and style conventions of the project are analyzed and implemented during the precommit check. Fortran codes, C codes, Python scripts, Shell scripts, CMake scripts, MarkDown documents, etc are handled by various tools; refer to [`./tools/precommit/README.md`](https://github.com/cp2k/cp2k/blob/master/tools/precommit/README.md) for details.
 
-**Always run `./make_pretty.sh`** to fix the potential issues automatically and locally prior to making the PR. This is a wrapper script for [`./tools/precommit/precommit.py`](https://github.com/cp2k/cp2k/blob/master/tools/precommit/precommit.py) which connects to the online precommit server to inspect the files. It runs through the entire repository by default; to save time and touch only the files that have been revised, say `./src/particle_methods.F`, append the filenames as arguments like `./make_pretty.sh ./src/particle_methods.F`.
+**Always run `./make_pretty.sh`** to fix the potential issues automatically and locally prior to making the PR. This is a wrapper script for [`./tools/precommit/precommit.py`](https://github.com/cp2k/cp2k/blob/master/tools/precommit/precommit.py) which connects to the online precommit server to inspect the files and stores cache entries in the `./obj/precommit` directory. It runs through the entire repository by default, regardless of whether a file has been modified or not, only skipping the cached entries as well as certain directories of large files, build artifacts, logs and backups. The [dashboard report](https://dashboard.cp2k.org/archive/precommit/index.html) plots the number of checked files by type.
 
 > [!TIP]
 >
-> The list of filenames can be generated from `git diff` (for changed but not yet staged files) or `git show` (for committed files) commands.
-> This allows for convenient one-liners like:
-> ```
+> To save time and touch only the files that have been revised, say `./src/particle_methods.F`,
+> append the filenames as arguments like `./make_pretty.sh ./src/particle_methods.F`.
+> The list of filenames can be generated from `git diff` (for changed but not yet staged files)
+> or `git show` (for committed files) commands. This allows for convenient one-liners like:
+> ```shell
 > ./make_pretty.sh $(git diff --name-only --diff-filter=d | tr "\n" " ")
 > ```
-> ```
+> ```shell
 > ./make_pretty.sh $(git show --pretty=format: --name-only --diff-filter=d | tr "\n" " ")
 > ```
 
@@ -33,7 +35,9 @@ Some of the formatting and style conventions of the project are analyzed and imp
 
 To ensure that all Fortran codes adhere to the [coding conventions](https://www.cp2k.org/conv), this check builds CP2K with a CMake preset of special compiler flags and analyzes the resulting [abstract syntax tree](https://en.wikipedia.org/wiki/Abstract_syntax_tree). The procedure is defined in the directory [`./tools/conventions`](https://github.com/cp2k/cp2k/tree/master/tools/conventions), and the `--check_conventions` flag of [`make_cp2k.sh`](https://github.com/cp2k/cp2k/blob/master/make_cp2k.sh) performs a convention check after a local build with Spack.
 
-Ideally new violations should not be introduced in a PR, including but not limited to hardcoded write unit in `WRITE (*, *)` statements, module USEd without ONLY clause or not PRIVATE, type without initializer, etc.
+This has recently been extended to analyze also C/C++ codes using [`clang-tidy`](https://clang.llvm.org/extra/clang-tidy/), with the rules stated in [`./tools/conventions/clang-tidy.yaml`](https://github.com/cp2k/cp2k/blob/master/tools/conventions/clang-tidy.yaml).
+
+Ideally new violations should not be introduced in a PR, including but not limited to hardcoded write unit in `WRITE (*, *)` statements, type without initializer, bugprone unsafe functions, etc. A justified or unavoidable violation may be tolerated, in which case the suppression should be registered in [`./tools/conventions/conventions.supp`](https://github.com/cp2k/cp2k/blob/master/tools/conventions/conventions.supp). The [dashboard report](https://dashboard.cp2k.org/archive/conventions/index.html) tracks the number of suppressed convention violations.
 
 ### Misc
 
