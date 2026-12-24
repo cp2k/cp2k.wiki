@@ -30,6 +30,7 @@ Some of the formatting and style conventions of the project are analyzed and imp
 > ```shell
 > ./make_pretty.sh $(git show --pretty=format: --name-only --diff-filter=d | tr "\n" " ")
 > ```
+> The option `--diff-filter=d` excludes unstaged deleted files from the list, which was necessary before [#7153](https://github.com/cp2k/cp2k/pull/7153).
 
 ### Conventions
 
